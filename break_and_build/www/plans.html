@@ -1,0 +1,158 @@
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+<link rel="stylesheet" href="/assets/break_and_build/css/gym.css">
+{% include "templates/includes/bb_seo_head.html" %}
+<style>
+	.plan-card:hover { transform: translateY(-12px); }
+	.faq-btn[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+	.faq-btn[aria-expanded="true"] { border-color: var(--bb-primary); background: var(--bb-surface-container-high); }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="bg-background text-on-surface font-body selection:bg-primary/30 transition-colors duration-300 min-h-screen">
+	{% include "templates/includes/bb_navbar.html" %}
+
+	<main class="relative overflow-hidden pt-32 pb-40">
+		<!-- Cinematic Header Section -->
+		<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[600px] bg-primary/5 blur-[120px] rounded-full pointer-events-none opacity-50"></div>
+		
+		<section class="relative z-10 px-6 max-w-7xl mx-auto mb-32">
+			<div class="text-center space-y-8 animate-in fade-in slide-in-from-top-8 duration-1000">
+				<div class="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-primary/20 bg-primary/5 mb-4">
+					<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+					<span class="text-primary font-headline font-black text-[10px] tracking-[0.4em] uppercase">Invest in Yourself</span>
+				</div>
+				<h1 class="text-on-surface text-6xl md:text-9xl font-headline font-black uppercase tracking-tighter leading-[0.85]">
+					Elite <br/><span class="text-gradient italic">Ranks.</span>
+				</h1>
+				<p class="text-on-surface-variant text-lg md:text-2xl max-w-2xl mx-auto font-medium leading-relaxed">
+					Transparent tiers. Infinite potential. Step into the arena with a membership that matches your ambition.
+				</p>
+			</div>
+		</section>
+
+		<!-- Plans Grid -->
+		<section class="max-w-7xl mx-auto px-6 relative z-10">
+			<div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 items-stretch">
+				<!-- Injected via JS -->
+				<div class="col-span-full py-20 flex flex-col items-center justify-center space-y-6">
+					<div class="w-12 h-12 border-4 border-primary/10 border-t-primary rounded-full animate-spin"></div>
+					<p class="text-on-surface-variant font-headline font-black text-[10px] uppercase tracking-[0.4em]">Synchronizing Tiers...</p>
+				</div>
+			</div>
+
+			<!-- Comparison Note -->
+			<div class="mt-20 p-10 rounded-[3rem] bg-surface-container-low/50 border border-white/5 text-center cinematic-glow">
+				<p class="text-on-surface-variant text-sm font-bold uppercase tracking-widest leading-relaxed">
+					All plans include 24/7 access control, mobile-app integration, and a <span class="text-primary italic">Strategy Session</span> with an Elite Coach.
+				</p>
+			</div>
+		</section>
+
+		<!-- FAQ Section -->
+		<section class="mt-52 max-w-4xl mx-auto px-6 relative z-10">
+			<div class="text-center mb-24 space-y-4">
+				<h2 class="font-headline font-black text-4xl md:text-7xl uppercase tracking-tighter leading-none">The <span class="text-gradient italic">Intel.</span></h2>
+				<p class="text-on-surface-variant text-lg font-medium">Everything you need to know about joining the Collective.</p>
+			</div>
+
+			<div class="space-y-6">
+				<!-- Question 1 -->
+				<div class="group">
+					<button class="faq-btn w-full p-10 flex justify-between items-center text-left bg-surface-container-low border border-white/5 rounded-[2.5rem] transition-all duration-500 hover:border-primary/20" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); this.nextElementSibling.classList.toggle('hidden')">
+						<span class="text-xl md:text-2xl font-headline font-black uppercase tracking-tight">Can I pause my progress?</span>
+						<span class="material-symbols-outlined text-primary arrow transition-transform duration-500">expand_more</span>
+					</button>
+					<div class="hidden px-10 pt-4 pb-10 text-on-surface-variant text-lg font-medium leading-relaxed animate-in fade-in slide-in-from-top-4 duration-300">
+						Yes. We believe in life balance. Depending on your tier, you can freeze your membership for 15-30 days per year via the Member Portal or help desk.
+					</div>
+				</div>
+				<!-- Question 2 -->
+				<div class="group">
+					<button class="faq-btn w-full p-10 flex justify-between items-center text-left bg-surface-container-low border border-white/5 rounded-[2.5rem] transition-all duration-500 hover:border-primary/20" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); this.nextElementSibling.classList.toggle('hidden')">
+						<span class="text-xl md:text-2xl font-headline font-black uppercase tracking-tight">How do I upgrade my rank?</span>
+						<span class="material-symbols-outlined text-primary arrow transition-transform duration-500">expand_more</span>
+					</button>
+					<div class="hidden px-10 pt-4 pb-10 text-on-surface-variant text-lg font-medium leading-relaxed animate-in fade-in slide-in-from-top-4 duration-300">
+						Upgrading is instant. Access your dashboard, select a higher tier, and we'll calculate the prorated difference. No extra fees, just more power.
+					</div>
+				</div>
+				<!-- Question 3 -->
+				<div class="group">
+					<button class="faq-btn w-full p-10 flex justify-between items-center text-left bg-surface-container-low border border-white/5 rounded-[2.5rem] transition-all duration-500 hover:border-primary/20" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); this.nextElementSibling.classList.toggle('hidden')">
+						<span class="text-xl md:text-2xl font-headline font-black uppercase tracking-tight">What about Guest Passes?</span>
+						<span class="material-symbols-outlined text-primary arrow transition-transform duration-500">expand_more</span>
+					</button>
+					<div class="hidden px-10 pt-4 pb-10 text-on-surface-variant text-lg font-medium leading-relaxed animate-in fade-in slide-in-from-top-4 duration-300">
+						Elite and Pro members receive monthly guest credits. Bring a partner to break limits together for 24 hours. Extra passes available in the portal shop.
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	{% include "templates/includes/bb_footer.html" %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+	const container = document.getElementById('plans-grid');
+	try {
+		const res = await fetch('/api/method/break_and_build.api.website.get_active_plans');
+		const data = await res.json();
+		const plans = data.message || [];
+		
+		if (!plans.length) {
+			container.innerHTML = `
+				<div class="col-span-full py-40 text-center space-y-8 animate-in fade-in active">
+					<span class="material-symbols-outlined text-primary/10 text-9xl">inventory_2</span>
+					<div class="space-y-4">
+						<h3 class="text-3xl font-headline font-black uppercase tracking-widest italic">Updating The Arsenal</h3>
+						<p class="text-on-surface-variant text-xl max-w-sm mx-auto">Our membership tiers are currently being recalibrated. Please check back in a moment.</p>
+					</div>
+					<a href="/contact" class="inline-flex items-center gap-4 text-primary font-black text-xs uppercase tracking-[0.4em] border-b border-primary/20 pb-2 hover:border-primary transition-all">Request Enrollment Details →</a>
+				</div>`;
+			return;
+		}
+
+		container.innerHTML = plans.map((plan, index) => {
+			const featured = plan.is_featured;
+			const delay = index * 100;
+			return `
+				<div class="p-12 rounded-[3.5rem] bg-surface-container-low border ${featured ? 'border-primary shadow-[0_40px_100px_-20px_rgba(255,107,44,0.2)]' : 'border-white/5'} flex flex-col relative ${featured ? 'scale-105 z-10' : ''} transition-all duration-700 hover:-translate-y-4 plan-card animate-in fade-in slide-in-from-bottom-8 fill-mode-both" style="animation-delay: ${delay}ms">
+					${featured ? '<div class="absolute -top-5 left-1/2 -translate-x-1/2 px-8 py-2 bg-gradient-main text-white rounded-full font-headline font-black text-[10px] uppercase tracking-[0.4em] shadow-xl z-20">Elite Choice</div>' : ''}
+					
+					<div class="mb-14">
+						<h4 class="${featured ? 'text-primary' : 'text-on-surface-variant'} font-headline font-black text-xs uppercase tracking-[0.4em] mb-8">${plan.plan_name}</h4>
+						<div class="flex items-baseline gap-2">
+							<span class="text-6xl md:text-7xl font-headline font-black ${featured ? 'text-gradient' : 'text-on-surface'} tracking-tighter">₹${Number(plan.amount).toLocaleString('en-IN')}</span>
+							<span class="text-on-surface-variant text-[10px] font-black uppercase tracking-[0.3em] opacity-40">/${plan.plan_type.toLowerCase()}</span>
+						</div>
+					</div>
+
+					<div class="flex-grow space-y-6 mb-16">
+						<div class="h-px bg-white/5 w-full"></div>
+						<ul class="space-y-6">
+							${(plan.features || []).map(f => `
+								<li class="flex items-center gap-4 ${f.included ? '' : 'opacity-20'}">
+									<span class="material-symbols-outlined ${f.included ? 'text-tertiary' : 'text-error'} text-xl" style="font-variation-settings: 'FILL' 1;">${f.included ? 'check_circle' : 'cancel'}</span>
+									<span class="text-on-surface text-sm font-bold uppercase tracking-tight">${f.feature}</span>
+								</li>
+							`).join('')}
+						</ul>
+					</div>
+
+					<a href="/login?plan=${plan.name}" class="w-full py-7 ${featured ? 'bg-gradient-main text-white cinematic-glow' : 'border border-white/10 text-on-surface hover:bg-white/5'} text-center rounded-2xl font-headline font-black text-[11px] uppercase tracking-[0.4em] transition-all shadow-xl active:scale-95 block">
+						${featured ? 'Begin Evolution' : 'Claim Rank'}
+					</a>
+				</div>
+			`;
+		}).join('');
+	} catch(e) {
+		container.innerHTML = `<p class="col-span-full text-center text-error border border-error/20 p-10 rounded-3xl bg-error/5 uppercase font-black tracking-widest">ERR: Database Paradox — Could not stabilize ranks</p>`;
+	}
+});
+</script>
+{% endblock %}

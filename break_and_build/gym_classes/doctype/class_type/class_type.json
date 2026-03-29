@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:class_name",
+ "creation": "2026-03-15 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "class_name",
+  "image",
+  "default_duration_minutes",
+  "column_break_ct",
+  "default_capacity",
+  "base_drop_in_price",
+  "item",
+  "description_section",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "class_name",
+   "fieldtype": "Data",
+   "label": "Class Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image"
+  },
+  {
+   "fieldname": "default_duration_minutes",
+   "fieldtype": "Int",
+   "label": "Default Duration (minutes)",
+   "default": "60",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_ct",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_capacity",
+   "fieldtype": "Int",
+   "label": "Default Capacity",
+   "default": "20"
+  },
+  {
+   "fieldname": "base_drop_in_price",
+   "fieldtype": "Currency",
+   "label": "Base Drop-in Price",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "ERPNext Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "description_section",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  }
+ ],
+ "image_field": "image",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-03-15 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Classes",
+ "name": "Class Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1, "delete": 1, "read": 1, "write": 1, "role": "System Manager"
+  },
+  { "read": 1, "role": "All" }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "class_name",
+ "track_changes": 1
+}

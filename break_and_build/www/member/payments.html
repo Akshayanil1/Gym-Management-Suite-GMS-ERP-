@@ -1,0 +1,212 @@
+---
+title: Payments
+no_cache: 1
+---
+
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+<link rel="stylesheet" href="/assets/break_and_build/css/gym.css">
+{% include "templates/includes/bb_seo_head.html" %}
+{% endblock %}
+
+{% block page_content %}
+<div class="bg-surface-container-lowest text-on-surface font-body min-h-screen flex flex-col">
+	{% include "templates/includes/bb_navbar.html" %}
+
+	<main class="flex-grow pt-24 pb-16 px-6 md:px-12 w-full flex flex-col">
+		{% if frappe.session.user == "Guest" %}
+		<div class="flex flex-col items-center justify-center flex-grow text-center max-w-2xl mx-auto">
+			<h1 class="font-headline text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6">
+				Member <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-600">Payments</span>
+			</h1>
+			<p class="text-zinc-400 text-lg md:text-xl font-light tracking-wide mb-10">
+				Log in to view your payment history.
+			</p>
+			<button onclick="window.location.href='/login'" class="bg-gradient-to-r from-orange-400 to-purple-600 px-8 py-4 rounded-full font-headline font-black tracking-tighter uppercase text-white hover:scale-105 duration-200 transition-transform shadow-[0_0_20px_rgba(255,107,44,0.3)]">
+				Login &rarr;
+			</button>
+		</div>
+		{% else %}
+		<div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+			<!-- Sidebar -->
+			<aside class="col-span-1 md:col-span-3 lg:col-span-3 lg:pr-8 md:border-r border-white/5">
+				<div class="text-center mb-8">
+					<div class="w-20 h-20 rounded-full bg-gradient-to-tr from-orange-500 to-purple-600 mx-auto mb-4 flex items-center justify-center text-3xl border-4 border-surface-container-low shadow-[0_0_15px_rgba(255,107,44,0.2)]">
+						👤
+					</div>
+					<div class="font-headline font-black text-xl text-zinc-100 tracking-tight" id="portal-name">Member</div>
+					<div class="text-zinc-500 text-sm mt-1 uppercase tracking-widest font-semibold" id="portal-plan">—</div>
+				</div>
+				<nav>
+					<ul class="space-y-2">
+						<li><a href="/member" class="flex items-center gap-3 px-4 py-3 rounded-lg text-zinc-400 hover:bg-surface-container-low hover:text-zinc-200 font-semibold transition-colors"><span class="text-xl">📊</span> Dashboard</a></li>
+						<li><a href="/member/checkins" class="flex items-center gap-3 px-4 py-3 rounded-lg text-zinc-400 hover:bg-surface-container-low hover:text-zinc-200 font-semibold transition-colors"><span class="text-xl">✅</span> Check-in History</a></li>
+						<li><a href="/member/payments" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-high text-orange-400 font-bold transition-colors"><span class="text-xl">💳</span> Payments</a></li>
+					</ul>
+				</nav>
+			</aside>
+
+			<!-- Main content -->
+			<div class="col-span-1 md:col-span-9 lg:col-span-9 space-y-8">
+				<div>
+					<h1 class="font-headline text-3xl font-black text-zinc-100 tracking-tight mb-2">
+						<span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-600">Payments</span>
+					</h1>
+					<p class="text-zinc-400 text-sm font-light tracking-wide">View your payment history and manage renewals.</p>
+				</div>
+
+				<!-- Outstanding Balance Banner -->
+				<div class="bg-gradient-to-r from-surface-container-high to-surface-container-low border border-white/10 rounded-xl p-8 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-6 relative overflow-hidden">
+					<div class="absolute -right-20 -top-20 w-64 h-64 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+					<div class="relative z-10 w-full md:w-auto">
+						<span class="text-orange-400 font-headline font-black uppercase tracking-widest text-xs block mb-2">Outstanding Balance</span>
+						<p class="text-zinc-300 font-medium mb-1">Your membership expires in <strong id="days-remaining" class="text-white">...</strong></p>
+						<div class="font-headline text-4xl lg:text-5xl font-black text-white tracking-tight" id="outstanding-amount">₹0</div>
+					</div>
+					<div class="relative z-10 flex flex-col sm:flex-row gap-3 w-full md:w-auto mt-4 md:mt-0">
+						<button onclick="window.location.href='/plans'" class="bg-white text-black px-6 py-3 rounded-lg font-headline font-bold uppercase tracking-tight hover:scale-105 duration-200 transition-transform whitespace-nowrap shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+							Pay Now &rarr;
+						</button>
+						<button class="bg-white/5 border border-white/10 text-white px-6 py-3 rounded-lg font-headline font-bold uppercase tracking-tight hover:bg-white/10 duration-200 transition-colors whitespace-nowrap" onclick="alert('UPI link generation coming soon!')">
+							Generate UPI Link
+						</button>
+					</div>
+				</div>
+
+				<!-- Payment Summary -->
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="payment-summary">
+					<div class="bg-surface-container-low border border-white/5 rounded-xl p-5">
+						<div class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-1">Total Paid</div>
+						<div class="font-headline text-2xl font-black text-emerald-400 tracking-tight" id="stat-total">—</div>
+						<div class="text-zinc-600 text-[0.65rem] uppercase tracking-widest mt-1 font-semibold">Lifetime</div>
+					</div>
+					<div class="bg-surface-container-low border border-white/5 rounded-xl p-5">
+						<div class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-1">Current Plan</div>
+						<div class="font-headline text-2xl font-black text-zinc-100 tracking-tight" id="stat-plan-amount">—</div>
+						<div class="text-zinc-400 text-xs mt-1 font-medium" id="stat-plan-type">—</div>
+					</div>
+					<div class="bg-surface-container-low border border-white/5 rounded-xl p-5">
+						<div class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-1">Next Renewal</div>
+						<div class="font-headline text-2xl font-black text-zinc-100 tracking-tight" id="stat-renewal">—</div>
+						<div class="text-zinc-600 text-[0.65rem] uppercase tracking-widest mt-1 font-semibold flex items-center gap-1"><span class="text-emerald-500 text-base">✆</span> Auto-reminder via WhatsApp</div>
+					</div>
+				</div>
+
+				<!-- Payment History Table -->
+				<h3 class="font-headline text-lg font-black text-zinc-100 uppercase tracking-widest mb-4 flex items-center gap-2 mt-8">
+					💳 Payment History
+				</h3>
+				<div class="bg-surface-container-low rounded-xl border border-white/5 overflow-x-auto" id="payments-table">
+					<p class="text-center text-zinc-500 py-12">Loading payment history...</p>
+				</div>
+
+				<!-- Pagination -->
+				<div class="flex flex-col sm:flex-row items-center justify-between text-sm text-zinc-400 gap-4">
+					<p id="pagination-info">Showing records</p>
+					<div class="flex gap-1" id="pagination-buttons">
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container border border-white/5 text-zinc-500 cursor-not-allowed">◀</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/50">1</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/5 text-zinc-300 hover:text-white transition-colors">2</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/5 text-zinc-300 hover:text-white transition-colors">3</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/5 text-zinc-300 hover:text-white transition-colors">▶</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		{% endif %}
+	</main>
+
+	{% include "templates/includes/bb_footer.html" %}
+</div>
+
+{% if frappe.session.user != "Guest" %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+	try {
+		const searchRes = await fetch('/api/method/break_and_build.api.members.search_member?query=' + encodeURIComponent('{{ frappe.session.user }}'));
+		const searchData = await searchRes.json();
+		const members = searchData.message || [];
+		if (!members.length) return;
+		const member = members[0];
+
+		document.getElementById('portal-name').textContent = member.member_name || 'Member';
+
+		const dashRes = await fetch('/api/method/break_and_build.api.members.get_member_dashboard?member=' + member.name);
+		const dashData = await dashRes.json();
+		const dash = dashData.message;
+		if (dash) {
+			document.getElementById('portal-plan').textContent = dash.member.plan || 'No Plan';
+			if (dash.member.expiry_date) {
+				const days = Math.ceil((new Date(dash.member.expiry_date) - new Date()) / 86400000);
+				document.getElementById('days-remaining').textContent = Math.max(0, days) + ' days';
+				const renewal = new Date(dash.member.expiry_date);
+				document.getElementById('stat-renewal').textContent = renewal.toLocaleDateString('en-IN', {month:'short', day:'numeric'});
+			}
+		}
+
+		// Fetch payments
+		const payRes = await fetch('/api/method/break_and_build.api.billing.get_payment_history?member=' + member.name + '&limit=20');
+		const payData = await payRes.json();
+		const payments = payData.message || [];
+
+		const container = document.getElementById('payments-table');
+		if (!payments.length) {
+			container.innerHTML = '<p class="text-center text-zinc-500 py-12">No payment records found.</p>';
+			return;
+		}
+
+		let totalPaid = 0;
+		payments.forEach(p => { if (p.status === 'Paid') totalPaid += (p.amount || 0); });
+		document.getElementById('stat-total').textContent = '₹' + totalPaid.toLocaleString('en-IN');
+		if (payments.length) {
+			document.getElementById('stat-plan-amount').textContent = '₹' + Number(payments[0].amount).toLocaleString('en-IN');
+			document.getElementById('stat-plan-type').textContent = payments[0].description || '';
+			document.getElementById('outstanding-amount').textContent = '₹' + Number(payments[0].amount).toLocaleString('en-IN');
+		}
+
+		container.innerHTML = `
+			<table class="w-full text-left font-body text-sm text-zinc-300">
+				<thead class="text-xs uppercase bg-surface-container-high text-zinc-400 font-headline tracking-wider">
+					<tr>
+						<th scope="col" class="px-6 py-4 rounded-tl-lg">Date</th>
+						<th scope="col" class="px-6 py-4">Description</th>
+						<th scope="col" class="px-6 py-4">Amount</th>
+						<th scope="col" class="px-6 py-4">Status</th>
+						<th scope="col" class="px-6 py-4 rounded-tr-lg">Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					${payments.map(p => {
+						const date = new Date(p.payment_date || p.creation);
+						const dateStr = date.toLocaleDateString('en-IN', {month:'short', day:'numeric', year:'numeric'});
+						
+						let badgeBg, badgeText;
+						if (p.status === 'Paid') {
+							badgeBg = 'bg-emerald-500/20'; badgeText = 'text-emerald-400';
+						} else if (p.status === 'Pending') {
+							badgeBg = 'bg-amber-500/20'; badgeText = 'text-amber-400';
+						} else {
+							badgeBg = 'bg-rose-500/20'; badgeText = 'text-rose-400';
+						}
+						
+						return `
+							<tr class="border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
+								<td class="px-6 py-4 font-bold text-zinc-100">${dateStr}</td>
+								<td class="px-6 py-4 text-zinc-400">${p.description || 'Membership Payment'}</td>
+								<td class="px-6 py-4 font-headline font-bold text-zinc-100">₹${Number(p.amount).toLocaleString('en-IN')}</td>
+								<td class="px-6 py-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold ${badgeBg} ${badgeText}">${p.status || 'Paid'}</span></td>
+								<td class="px-6 py-4"><button onclick="alert('UPI link copied!')" class="text-xs font-bold text-orange-400 hover:text-orange-300 uppercase tracking-widest transition-colors">Copy UPI</button></td>
+							</tr>
+						`;
+					}).join('')}
+				</tbody>
+			</table>
+		`;
+
+		document.getElementById('pagination-info').textContent = `Showing 1–${payments.length} of ${payments.length} payments`;
+	} catch(e) { console.log('Payments error:', e); }
+});
+</script>
+{% endif %}
+{% endblock %}

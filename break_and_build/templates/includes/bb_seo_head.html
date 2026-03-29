@@ -1,0 +1,232 @@
+{# SEO Head Include — dynamic meta tags, Open Graph, and JSON-LD #}
+{%- set gym_name = frappe.db.get_single_value("Gym Settings", "gym_name") or "Break & Build" -%}
+{%- set default_desc = gym_name ~ " — Premium gym with state-of-the-art equipment, expert trainers, and flexible membership plans." -%}
+
+<meta name="description" content="{{ meta_description or default_desc }}">
+<meta name="keywords" content="gym, fitness, {{ gym_name }}, membership, classes, training, workout">
+<meta name="author" content="{{ gym_name }}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ meta_title or (page_title ~ ' | ' ~ gym_name) }}">
+<meta property="og:description" content="{{ meta_description or default_desc }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ gym_name }}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title or (page_title ~ ' | ' ~ gym_name) }}">
+<meta name="twitter:description" content="{{ meta_description or default_desc }}">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "SportsActivityLocation",
+	"name": "{{ gym_name }}",
+	"description": "{{ meta_description or default_desc }}",
+	"url": "{{ frappe.utils.get_url() }}",
+	"telephone": "+91-98765-43210",
+	"address": {
+		"@type": "PostalAddress",
+		"addressLocality": "Your City",
+		"addressRegion": "Your State",
+		"addressCountry": "IN"
+	},
+	"openingHours": "Mo-Su 05:00-23:00",
+	"priceRange": "$$"
+}
+</script>
+
+<!-- Preconnect for fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Tailwind CSS & Fonts from Stitch Design -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+	tailwind.config = {
+		darkMode: "class",
+		theme: {
+			extend: {
+				colors: {
+					"surface-container": "var(--bb-surface-container)",
+					"surface-container-low": "var(--bb-surface-container-low)",
+					"surface-container-lowest": "var(--bb-surface-container-lowest)",
+					"surface-container-high": "var(--bb-surface-container-high)",
+					"surface-container-highest": "var(--bb-surface-container-highest)",
+					"on-surface": "var(--bb-on-surface)",
+					"on-surface-variant": "var(--bb-on-surface-variant)",
+					"outline": "var(--bb-outline)",
+					"outline-variant": "var(--bb-outline-variant)",
+					"primary": "var(--bb-primary)",
+					"primary-container": "var(--bb-primary-container)",
+					"secondary": "var(--bb-secondary)",
+					"secondary-container": "var(--bb-secondary-container)",
+					"tertiary": "var(--bb-accent)",
+					"background": "var(--bb-background)",
+					"error": "#ffb4ab",
+					"on-primary": "var(--bb-on-primary)",
+					"on-background": "var(--bb-on-background)",
+				},
+				fontFamily: {
+					"headline": ["Lexend", "sans-serif"],
+					"body": ["Inter", "sans-serif"],
+					"label": ["Inter", "sans-serif"]
+				},
+				borderRadius: {
+					"DEFAULT": "0.125rem", 
+					"lg": "0.25rem", 
+					"xl": "0.75rem", 
+					"2xl": "1rem",
+					"3xl": "1.5rem",
+					"full": "9999px"
+				},
+			},
+		},
+	}
+</script>
+<style>
+	:root {
+		/* Light Mode Colors - Soft Pearl Theme */
+		--bb-primary: #FF6B2C;
+		--bb-primary-container: #FF6B2C;
+		--bb-on-primary: #ffffff;
+		--bb-secondary: #7C3AED;
+		--bb-secondary-container: #6001d1;
+		--bb-background: #fdfdfd;
+		--bb-surface: #f4f4f7;
+		--bb-surface-container-lowest: #ffffff;
+		--bb-surface-container-low: #f9f9fb;
+		--bb-surface-container: #f0f0f3;
+		--bb-surface-container-high: #eaeaef;
+		--bb-surface-container-highest: #e0e0e5;
+		--bb-on-surface: #131318;
+		--bb-on-surface-variant: #4a4a52;
+		--bb-on-background: #0a0a0f;
+		--bb-outline: #d0d0d8;
+		--bb-outline-variant: #e0e0e8;
+		--bb-accent: #00ae81;
+		
+		--bb-gradient-primary: linear-gradient(135deg, #FF6B2C 0%, #7C3AED 100%);
+	}
+
+	.dark {
+		/* Dark Mode Colors - Obsidian Arena Theme */
+		--bb-primary: #FF6B2C;
+		--bb-primary-container: #ff6b2c;
+		--bb-on-primary: #ffffff;
+		--bb-secondary: #7C3AED;
+		--bb-secondary-container: #6001d1;
+		--bb-background: #0A0A0F;
+		--bb-surface: #131318;
+		--bb-surface-container-lowest: #0e0e13;
+		--bb-surface-container-low: #141419;
+		--bb-surface-container: #1b1b22;
+		--bb-surface-container-high: #222229;
+		--bb-surface-container-highest: #2d2d35;
+		--bb-on-surface: #F0EFF5;
+		--bb-on-surface-variant: #C0BFC8;
+		--bb-on-background: #F0EFF5;
+		--bb-outline: #55555e;
+		--bb-outline-variant: #3a3a42;
+		--bb-accent: #2EE5B0;
+		
+		--bb-gradient-primary: linear-gradient(135deg, #FF6B2C 0%, #7C3AED 100%);
+	}
+
+	.material-symbols-outlined {
+		font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+	}
+	.text-gradient {
+		background: var(--bb-gradient-primary);
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+	}
+	.bg-gradient-main {
+		background: var(--bb-gradient-primary);
+	}
+	.glow-primary {
+		box-shadow: 0 0 24px rgba(255, 107, 44, 0.2);
+	}
+	.glass-panel {
+		background: rgba(20, 20, 25, 0.6);
+		backdrop-filter: blur(12px);
+		border: 1px solid rgba(255, 255, 255, 0.05);
+	}
+	.cinematic-glow {
+		box-shadow: 0 0 40px -10px rgba(255, 107, 44, 0.2);
+	}
+	
+	/* ===== FRAPPE OVERRIDE: Force our theme on all wrappers ===== */
+	html, body {
+		margin: 0 !important;
+		padding: 0 !important;
+		background-color: var(--bb-background) !important;
+		color: var(--bb-on-surface) !important;
+		min-height: 100vh;
+		scroll-behavior: smooth;
+	}
+
+	/* Kill ALL default Frappe page chrome */
+	.web-footer, section.web-footer,
+	.navbar, .web-header,
+	.page-breadcrumbs, .page-header-wrapper,
+	.sidebar-column, .sidebar {
+		display: none !important;
+	}
+
+	/* Force full-width on all Frappe wrappers */
+	main, .page-content-wrapper, .page_content,
+	.container, .row, .main-column, .col-sm-12,
+	[id^="page-"] {
+		max-width: none !important;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		flex: none !important;
+	}
+
+	/* ===== GLOBAL TEXT CONTRAST — beats Bootstrap/Frappe specificity ===== */
+	h1, h2, h3, h4, h5, h6 {
+		color: var(--bb-on-surface) !important;
+	}
+	p, li, span, label, td, th, a {
+		color: inherit;
+	}
+
+	/* Re-apply specific color utilities that Tailwind generates */
+	.text-on-surface { color: var(--bb-on-surface) !important; }
+	.text-on-surface-variant { color: var(--bb-on-surface-variant) !important; }
+	.text-primary { color: var(--bb-primary) !important; }
+	.text-secondary { color: var(--bb-secondary) !important; }
+	.text-tertiary { color: var(--bb-accent) !important; }
+	.text-white { color: #ffffff !important; }
+	.text-error { color: #ff6b6b !important; }
+	.bg-background { background-color: var(--bb-background) !important; }
+	.bg-surface-container-low { background-color: var(--bb-surface-container-low) !important; }
+	.bg-surface-container-high { background-color: var(--bb-surface-container-high) !important; }
+	.bg-surface-container-lowest { background-color: var(--bb-surface-container-lowest) !important; }
+
+	/* Custom Scrollbar */
+	::-webkit-scrollbar { width: 8px; }
+	::-webkit-scrollbar-track { background: var(--bb-surface-container-lowest); }
+	::-webkit-scrollbar-thumb { background: var(--bb-outline-variant); border-radius: 4px; }
+	::-webkit-scrollbar-thumb:hover { background: var(--bb-primary); }
+</style>
+
+<script>
+	// Initialize theme before anything renders to prevent flickering
+	(function() {
+		const theme = localStorage.getItem('bb-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+		if (theme === 'dark') {
+			document.documentElement.classList.add('dark');
+		} else {
+			document.documentElement.classList.remove('dark');
+		}
+	})();
+</script>
+

@@ -1,0 +1,176 @@
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+<link rel="stylesheet" href="/assets/break_and_build/css/gym.css">
+{% include "templates/includes/bb_seo_head.html" %}
+<style>
+	.contact-input:focus { border-color: var(--bb-primary); background: var(--bb-surface-container-high); box-shadow: 0 0 20px -5px rgba(255,107,44,0.1); }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="bg-background text-on-surface font-body selection:bg-primary/30 transition-colors duration-300 min-h-screen">
+	{% include "templates/includes/bb_navbar.html" %}
+
+	<main class="relative overflow-hidden pt-32 pb-40">
+		<!-- Cinematic Background -->
+		<div class="absolute top-0 left-0 w-full max-w-5xl h-[700px] bg-primary/5 blur-[150px] rounded-full pointer-events-none opacity-30"></div>
+		<div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/5 blur-[120px] rounded-full pointer-events-none opacity-20"></div>
+		
+		<section class="relative z-10 px-6 max-w-7xl mx-auto mb-32">
+			<div class="text-center space-y-8 animate-in fade-in slide-in-from-top-8 duration-1000">
+				<div class="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-primary/20 bg-primary/5 mb-4">
+					<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+					<span class="text-primary font-headline font-black text-[10px] tracking-[0.4em] uppercase">Establish Connection</span>
+				</div>
+				<h1 class="text-6xl md:text-9xl font-headline font-black uppercase tracking-tighter leading-[0.85]">
+					Get In <br/><span class="text-gradient italic">Touch.</span>
+				</h1>
+				<p class="text-on-surface-variant text-lg md:text-2xl max-w-2xl mx-auto font-medium leading-relaxed">
+					Ready to step into the arena? Our mission control is standing by to guide your transformation.
+				</p>
+			</div>
+		</section>
+
+		<section class="max-w-7xl mx-auto px-6 relative z-10">
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+				<!-- Form Side -->
+				<div class="p-12 md:p-16 rounded-[4rem] bg-surface-container-low border border-white/5 shadow-2xl animate-in fade-in slide-in-from-left-8 duration-1000 fill-mode-both">
+					<h2 class="text-3xl font-headline font-black uppercase tracking-tight mb-12 italic">Send a Message</h2>
+					<form id="contact-form" onsubmit="submitContact(event)" class="space-y-10">
+						<div class="space-y-4">
+							<label class="text-[10px] uppercase font-black tracking-[0.3em] text-on-surface-variant ml-4" for="contact-name">Full Name</label>
+							<input type="text" id="contact-name" class="w-full px-8 py-6 rounded-2xl bg-surface-container-high border border-white/5 text-on-surface text-lg font-medium outline-none transition-all contact-input" placeholder="Operator Name" required>
+						</div>
+						
+						<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+							<div class="space-y-4">
+								<label class="text-[10px] uppercase font-black tracking-[0.3em] text-on-surface-variant ml-4" for="contact-email">Email Interface</label>
+								<input type="email" id="contact-email" class="w-full px-8 py-6 rounded-2xl bg-surface-container-high border border-white/5 text-on-surface text-lg font-medium outline-none transition-all contact-input" placeholder="comms@domain.com" required>
+							</div>
+							<div class="space-y-4">
+								<label class="text-[10px] uppercase font-black tracking-[0.3em] text-on-surface-variant ml-4" for="contact-phone">Signal Number</label>
+								<input type="tel" id="contact-phone" class="w-full px-8 py-6 rounded-2xl bg-surface-container-high border border-white/5 text-on-surface text-lg font-medium outline-none transition-all contact-input" placeholder="+91 00000 00000" required>
+							</div>
+						</div>
+
+						<div class="space-y-4">
+							<label class="text-[10px] uppercase font-black tracking-[0.3em] text-on-surface-variant ml-4" for="contact-message">Transmission</label>
+							<textarea id="contact-message" class="w-full px-8 py-6 rounded-2xl bg-surface-container-high border border-white/5 text-on-surface text-lg font-medium outline-none transition-all contact-input min-h-[200px] resize-none" placeholder="Details of your request..." required></textarea>
+						</div>
+
+						<button type="submit" id="contact-submit" class="w-full py-8 bg-gradient-main text-white font-headline font-black rounded-2xl text-xl uppercase tracking-widest hover:scale-[1.02] transition-all shadow-2xl active:scale-95 group">
+							Send Transmission <span class="material-symbols-outlined ml-4 group-hover:translate-x-2 transition-transform">arrow_forward</span>
+						</button>
+						<div id="contact-status" class="text-center font-black uppercase text-[10px] tracking-[0.3em]"></div>
+					</form>
+				</div>
+
+				<!-- Info Side -->
+				<div class="space-y-10 animate-in fade-in slide-in-from-right-8 duration-1000 fill-mode-both">
+					<h2 class="text-3xl font-headline font-black uppercase tracking-tight mb-12 italic">Arena Coordinates</h2>
+					
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+						<!-- Card: Address -->
+						<div class="p-10 rounded-[3rem] bg-surface-container-low border border-white/5 space-y-6 group hover:border-primary/20 transition-all duration-500">
+							<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+								<span class="material-symbols-outlined text-3xl">location_on</span>
+							</div>
+							<div class="space-y-2">
+								<h3 class="text-sm font-headline font-black uppercase tracking-widest text-on-surface">Base Address</h3>
+								<p class="text-on-surface-variant text-sm font-medium leading-relaxed">123 Fitness Street, Gym City<br>Your State, India — 600001</p>
+							</div>
+						</div>
+						<!-- Card: Connect -->
+						<div class="p-10 rounded-[3rem] bg-surface-container-low border border-white/5 space-y-6 group hover:border-secondary/20 transition-all duration-500">
+							<div class="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+								<span class="material-symbols-outlined text-3xl">hub</span>
+							</div>
+							<div class="space-y-2">
+								<h3 class="text-sm font-headline font-black uppercase tracking-widest text-on-surface">Signal Hub</h3>
+								<p class="text-on-surface-variant text-sm font-medium leading-relaxed">+91 98765 43210<br>hello@breakandbuild.com</p>
+							</div>
+						</div>
+						<!-- Card: Operations -->
+						<div class="p-10 rounded-[3rem] bg-surface-container-low border border-white/5 space-y-6 group hover:border-tertiary/20 transition-all duration-500">
+							<div class="w-16 h-16 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform">
+								<span class="material-symbols-outlined text-3xl">watch_later</span>
+							</div>
+							<div class="space-y-2">
+								<h3 class="text-sm font-headline font-black uppercase tracking-widest text-on-surface">Active Hours</h3>
+								<p class="text-on-surface-variant text-sm font-medium leading-relaxed">Mon – Sun<br>05:00 – 23:00</p>
+							</div>
+						</div>
+						<!-- Card: Social -->
+						<div class="p-10 rounded-[3rem] bg-surface-container-low border border-white/5 space-y-6 group hover:border-primary/20 transition-all duration-500">
+							<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+								<span class="material-symbols-outlined text-3xl">public</span>
+							</div>
+							<div class="space-y-2">
+								<h3 class="text-sm font-headline font-black uppercase tracking-widest text-on-surface">Network</h3>
+								<p class="text-on-surface-variant text-sm font-medium leading-relaxed">@breakandbuild_arena<br>LinkedIn / Instagram</p>
+							</div>
+						</div>
+					</div>
+
+					<!-- Map Placeholder -->
+					<div class="relative rounded-[4rem] overflow-hidden border border-white/5 group h-[400px]">
+						<div class="absolute inset-0 bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4qGLsJPVdvadjiKAyv4yRAOR5tkWruZ6eDbg0NckUiteJkTh6UFbGOGKbnPDHWs6bz052-gv_pTrBICyUoO3-JKhcdzsLYcbVFJQ-E-V5xYIKohm17NMJIGdDjk-DsQ_K6CnvOBDINE39nJQ3ZMsUZR91HWxmsi_PTF8t0T8pA5_v6APih-H07KeqTDzb6GiXxepDYBSeAQXm9aeKVcR2iepDp6f0mBD_mEMTEsY9-loYE6oP8ChQSLVpCx-LK-P-wMzSFSWEC8E')] bg-cover bg-center grayscale opacity-20 transition-all duration-1000 group-hover:scale-110"></div>
+						<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+						<div class="absolute inset-0 flex flex-col items-center justify-center space-y-4">
+							<div class="w-20 h-20 bg-primary/20 rounded-full flex items-center justify-center animate-pulse shadow-[0_0_40px_rgba(255,107,44,0.3)]">
+								<span class="material-symbols-outlined text-primary text-4xl">location_on</span>
+							</div>
+							<div class="text-center">
+								<h4 class="font-headline font-black uppercase tracking-widest text-xl">The Arena Central</h4>
+								<p class="text-on-surface-variant text-xs uppercase tracking-[0.4em] font-bold">Deploying Satellite View...</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	{% include "templates/includes/bb_footer.html" %}
+</div>
+
+<script>
+async function submitContact(e) {
+	e.preventDefault();
+	const btn = document.getElementById('contact-submit');
+	const status = document.getElementById('contact-status');
+	
+	btn.disabled = true;
+	const originalText = btn.innerHTML;
+	btn.innerHTML = 'Establishing Link...';
+	status.innerHTML = '';
+
+	try {
+		const res = await fetch('/api/method/break_and_build.api.website.submit_contact', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'X-Frappe-CSRF-Token': frappe.csrf_token
+			},
+			body: JSON.stringify({
+				name: document.getElementById('contact-name').value,
+				email: document.getElementById('contact-email').value,
+				phone: document.getElementById('contact-phone').value,
+				message: document.getElementById('contact-message').value,
+			})
+		});
+		const data = await res.json();
+		
+		status.innerHTML = `<span class="text-accent">Transmission Received: ${(data.message?.message || 'Evolution Pending')}</span>`;
+		document.getElementById('contact-form').reset();
+		setTimeout(() => { status.innerHTML = ''; }, 5000);
+	} catch(err) {
+		status.innerHTML = '<span class="text-error">Signal Lost: Please retry submission.</span>';
+	} finally {
+		btn.disabled = false;
+		btn.innerHTML = originalText;
+	}
+}
+</script>
+{% endblock %}

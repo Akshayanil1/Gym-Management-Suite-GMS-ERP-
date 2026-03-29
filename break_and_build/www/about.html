@@ -1,0 +1,120 @@
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+<link rel="stylesheet" href="/assets/break_and_build/css/gym.css">
+{% include "templates/includes/bb_seo_head.html" %}
+<style>
+	.value-card:hover { border-color: var(--bb-secondary); transform: translateY(-8px); }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="bg-background text-on-surface font-body selection:bg-primary/30 transition-colors duration-300 min-h-screen">
+	{% include "templates/includes/bb_navbar.html" %}
+
+	<main class="relative overflow-hidden pt-32 pb-40">
+		<!-- Background Glows -->
+		<div class="absolute top-1/4 -left-1/4 w-[700px] h-[700px] bg-primary/5 blur-[150px] rounded-full pointer-events-none opacity-30"></div>
+		
+		<section class="relative z-10 px-6 max-w-7xl mx-auto mb-32">
+			<div class="text-center space-y-8 animate-in fade-in slide-in-from-top-8 duration-1000">
+				<div class="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-secondary/20 bg-secondary/5 mb-4">
+					<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+					<span class="text-secondary font-headline font-black text-[10px] tracking-[0.4em] uppercase">The Genesis</span>
+				</div>
+				<h1 class="text-6xl md:text-9xl font-headline font-black uppercase tracking-tighter leading-[0.85]">
+					Built For <br/><span class="text-gradient italic">Engineers.</span>
+				</h1>
+				<p class="text-on-surface-variant text-lg md:text-2xl max-w-2xl mx-auto font-medium leading-relaxed">
+					Break & Build is more than a facility. It’s a high-performance ecosystem designed for those who refuse to settle for average.
+				</p>
+			</div>
+		</section>
+
+		<!-- Story Section -->
+		<section class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-52">
+			<div class="space-y-10 animate-in fade-in slide-in-from-left-8 duration-1000">
+				<h2 class="text-4xl md:text-6xl font-headline font-black uppercase tracking-tighter leading-none italic">Breaking <br/>The Mold.</h2>
+				<div class="space-y-6 text-xl text-on-surface-variant font-medium leading-relaxed">
+					<p>Founded in 2024, our mission was simple: eliminate the friction between ambition and results. We stripped away the fluff of "lifestyle gyms" and built a temple of performance instead.</p>
+					<p>Every square inch of this arena is engineered to enhance your output. From the acoustic profiling to the biomechanical precision of our rigs — we leave nothing to chance.</p>
+				</div>
+				
+				<div class="flex flex-wrap gap-8 pt-6">
+					<div class="space-y-2">
+						<div class="text-5xl font-headline font-black text-secondary">24/7</div>
+						<div class="text-[10px] uppercase font-black tracking-[0.4em] text-on-surface/30">Ops Status</div>
+					</div>
+					<div class="w-px h-16 bg-white/5 mx-4 hidden md:block"></div>
+					<div class="space-y-2">
+						<div class="text-5xl font-headline font-black text-primary">100+</div>
+						<div class="text-[10px] uppercase font-black tracking-[0.4em] text-on-surface/30">Calibrated Rigs</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="relative rounded-[4rem] overflow-hidden border border-white/5 shadow-2xl group animate-in fade-in slide-in-from-right-8 duration-1000 fill-mode-both">
+				<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4qGLsJPVdvadjiKAyv4yRAOR5tkWruZ6eDbg0NckUiteJkTh6UFbGOGKbnPDHWs6bz052-gv_pTrBICyUoO3-JKhcdzsLYcbVFJQ-E-V5xYIKohm17NMJIGdDjk-DsQ_K6CnvOBDINE39nJQ3ZMsUZR91HWxmsi_PTF8t0T8pA5_v6APih-H07KeqTDzb6GiXxepDYBSeAQXm9aeKVcR2iepDp6f0mBD_mEMTEsY9-loYE6oP8ChQSLVpCx-LK-P-wMzSFSWEC8E" alt="Arena Interior" class="w-full h-full object-cover grayscale opacity-40 transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105">
+				<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+			</div>
+		</section>
+
+		<!-- The Three Pillars -->
+		<section class="max-w-7xl mx-auto px-6 mb-52">
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+				<!-- Pillar 1 -->
+				<div class="p-12 rounded-[4rem] bg-surface-container-low border border-white/5 space-y-8 value-card transition-all duration-500 group">
+					<div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+						<span class="material-symbols-outlined text-4xl">precision_manufacturing</span>
+					</div>
+					<div class="space-y-4">
+						<h3 class="text-2xl font-headline font-black uppercase tracking-tight">Precision</h3>
+						<p class="text-on-surface-variant font-medium leading-relaxed">No guesswork. Data-driven tracking and calibrated weights ensure every rep is a step forward.</p>
+					</div>
+				</div>
+				<!-- Pillar 2 -->
+				<div class="p-12 rounded-[4rem] bg-surface-container-low border border-white/5 space-y-8 value-card transition-all duration-500 group">
+					<div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+						<span class="material-symbols-outlined text-4xl">groups</span>
+					</div>
+					<div class="space-y-4">
+						<h3 class="text-2xl font-headline font-black uppercase tracking-tight">Collective</h3>
+						<p class="text-on-surface-variant font-medium leading-relaxed">Surround yourself with hunters. We curate a culture where pushing past limits is the only standard.</p>
+					</div>
+				</div>
+				<!-- Pillar 3 -->
+				<div class="p-12 rounded-[4rem] bg-surface-container-low border border-white/5 space-y-8 value-card transition-all duration-500 group">
+					<div class="w-16 h-16 bg-tertiary/10 rounded-2xl flex items-center justify-center text-tertiary group-hover:scale-110 transition-transform">
+						<span class="material-symbols-outlined text-4xl">auto_awesome</span>
+					</div>
+					<div class="space-y-4">
+						<h3 class="text-2xl font-headline font-black uppercase tracking-tight">Evolution</h3>
+						<p class="text-on-surface-variant font-medium leading-relaxed">Continuous improvement. Our arena evolves with the latest in biomechanical technology and sports science.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Bottom CTA Strip -->
+		<section class="mt-40 px-6">
+			<div class="max-w-5xl mx-auto p-16 md:p-32 rounded-[5rem] border border-white/5 bg-gradient-to-br from-surface-container-high to-background text-center relative overflow-hidden cinematic-glow group">
+				<div class="absolute -top-32 -right-32 w-96 h-96 bg-secondary/10 blur-[120px] rounded-full group-hover:scale-150 transition-transform duration-1000"></div>
+				
+				<div class="relative z-10 space-y-12">
+					<h2 class="text-5xl md:text-8xl font-headline font-black uppercase tracking-tighter leading-none italic">Step Into <br/>The Arena.</h2>
+					<div class="flex flex-col md:flex-row items-center justify-center gap-8">
+						<a href="/plans" class="w-full md:w-auto px-16 py-7 bg-gradient-main text-white font-headline font-black rounded-xl text-xl uppercase tracking-widest hover:scale-105 transition-all shadow-2xl active:scale-95">
+							Claim Rank
+						</a>
+						<a href="/contact" class="w-full md:w-auto px-16 py-7 border border-white/10 text-on-surface font-headline font-black rounded-xl text-xl uppercase tracking-widest hover:bg-white/5 transition-all active:scale-95">
+							Book Tour
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	{% include "templates/includes/bb_footer.html" %}
+</div>
+{% endblock %}

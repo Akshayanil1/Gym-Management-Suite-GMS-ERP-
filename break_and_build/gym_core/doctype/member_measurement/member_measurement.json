@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-03-15 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "measurement_date",
+  "weight_kg",
+  "height_cm",
+  "bmi",
+  "body_fat_pct",
+  "muscle_mass_kg",
+  "waist_cm",
+  "chest_cm",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "measurement_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Weight (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Height (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "bmi",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "BMI",
+   "read_only": 1,
+   "precision": "1",
+   "description": "Auto-calculated from weight and height"
+  },
+  {
+   "fieldname": "body_fat_pct",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Body Fat %"
+  },
+  {
+   "fieldname": "muscle_mass_kg",
+   "fieldtype": "Float",
+   "label": "Muscle Mass (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "waist_cm",
+   "fieldtype": "Float",
+   "label": "Waist (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "chest_cm",
+   "fieldtype": "Float",
+   "label": "Chest (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-03-15 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Core",
+ "name": "Member Measurement",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

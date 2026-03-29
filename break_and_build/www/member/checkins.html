@@ -1,0 +1,222 @@
+---
+title: Check-in History
+no_cache: 1
+---
+
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+<link rel="stylesheet" href="/assets/break_and_build/css/gym.css">
+{% include "templates/includes/bb_seo_head.html" %}
+{% endblock %}
+
+{% block page_content %}
+<div class="bg-surface-container-lowest text-on-surface font-body min-h-screen flex flex-col">
+	{% include "templates/includes/bb_navbar.html" %}
+
+	<main class="flex-grow pt-24 pb-16 px-6 md:px-12 w-full flex flex-col">
+		{% if frappe.session.user == "Guest" %}
+		<div class="flex flex-col items-center justify-center flex-grow text-center max-w-2xl mx-auto">
+			<h1 class="font-headline text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6">
+				Check-in <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-600">History</span>
+			</h1>
+			<p class="text-zinc-400 text-lg md:text-xl font-light tracking-wide mb-10">
+				Log in to view your gym visit history.
+			</p>
+			<button onclick="window.location.href='/login'" class="bg-gradient-to-r from-orange-400 to-purple-600 px-8 py-4 rounded-full font-headline font-black tracking-tighter uppercase text-white hover:scale-105 duration-200 transition-transform shadow-[0_0_20px_rgba(255,107,44,0.3)]">
+				Login &rarr;
+			</button>
+		</div>
+		{% else %}
+		<div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+			<!-- Sidebar -->
+			<aside class="col-span-1 md:col-span-3 lg:col-span-3 lg:pr-8 md:border-r border-white/5">
+				<div class="text-center mb-8">
+					<div class="w-20 h-20 rounded-full bg-gradient-to-tr from-orange-500 to-purple-600 mx-auto mb-4 flex items-center justify-center text-3xl border-4 border-surface-container-low shadow-[0_0_15px_rgba(255,107,44,0.2)]">
+						👤
+					</div>
+					<div class="font-headline font-black text-xl text-zinc-100 tracking-tight" id="portal-name">Member</div>
+					<div class="text-zinc-500 text-sm mt-1 uppercase tracking-widest font-semibold" id="portal-plan">—</div>
+				</div>
+				<nav>
+					<ul class="space-y-2">
+						<li><a href="/member" class="flex items-center gap-3 px-4 py-3 rounded-lg text-zinc-400 hover:bg-surface-container-low hover:text-zinc-200 font-semibold transition-colors"><span class="text-xl">📊</span> Dashboard</a></li>
+						<li><a href="/member/checkins" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-high text-orange-400 font-bold transition-colors"><span class="text-xl">✅</span> Check-in History</a></li>
+						<li><a href="/member/payments" class="flex items-center gap-3 px-4 py-3 rounded-lg text-zinc-400 hover:bg-surface-container-low hover:text-zinc-200 font-semibold transition-colors"><span class="text-xl">💳</span> Payments</a></li>
+					</ul>
+				</nav>
+			</aside>
+
+			<!-- Main content -->
+			<div class="col-span-1 md:col-span-9 lg:col-span-9 space-y-8">
+				<div>
+					<h1 class="font-headline text-3xl font-black text-zinc-100 tracking-tight mb-2">
+						Check-in <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-purple-600">History</span>
+					</h1>
+					<p class="text-zinc-400 text-sm font-light tracking-wide">Track your gym visits and stay consistent.</p>
+				</div>
+
+				<!-- Stats -->
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="checkin-stats">
+					<div class="bg-surface-container-low border border-white/5 rounded-xl p-5">
+						<div class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-2">Total Visits</div>
+						<div class="font-headline text-2xl font-black text-zinc-100 tracking-tight" id="stat-visits">—</div>
+					</div>
+					<div class="bg-surface-container-low border border-white/5 rounded-xl p-5">
+						<div class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-2">Average Duration</div>
+						<div class="font-headline text-2xl font-black text-zinc-100 tracking-tight" id="stat-avg-duration">—</div>
+					</div>
+					<div class="bg-surface-container-low border border-white/5 rounded-xl p-5">
+						<div class="text-zinc-500 text-xs font-bold uppercase tracking-widest mb-2">Most Active Day</div>
+						<div class="font-headline text-xl mt-1 font-black text-orange-400 tracking-tight" id="stat-active-day">—</div>
+					</div>
+				</div>
+
+				<!-- Filter Bar -->
+				<div class="flex flex-col md:flex-row gap-4 mb-4">
+					<div class="flex items-center gap-2 bg-surface-container border border-white/5 rounded-lg px-4 py-2">
+						<span class="text-zinc-400">📅</span>
+						<span class="text-sm font-medium" id="filter-range">Mar 1 — Mar 28</span>
+					</div>
+					<div class="flex items-center gap-2 bg-surface-container border border-white/5 rounded-lg px-4 py-2 cursor-pointer">
+						<span class="text-sm font-medium text-zinc-300">All Methods</span>
+						<span class="text-zinc-500 text-xs">▼</span>
+					</div>
+					<div class="flex-grow"></div>
+					<button class="bg-surface-container hover:bg-surface-container-high border border-white/10 px-4 py-2 rounded-lg text-sm text-zinc-200 transition-colors flex items-center gap-2" onclick="exportCSV()">
+						<span>⬇</span> Export CSV
+					</button>
+				</div>
+
+				<!-- History Table -->
+				<div class="bg-surface-container-low rounded-xl border border-white/5 overflow-x-auto" id="checkin-table">
+					<p class="text-center text-zinc-500 py-12">Loading check-in history...</p>
+				</div>
+
+				<!-- Pagination -->
+				<div class="flex flex-col sm:flex-row items-center justify-between text-sm text-zinc-400 gap-4">
+					<p id="pagination-info">Showing records</p>
+					<div class="flex gap-1" id="pagination-buttons">
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container border border-white/5 text-zinc-500 cursor-not-allowed">◀</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/50">1</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/5 text-zinc-300 hover:text-white transition-colors">2</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/5 text-zinc-300 hover:text-white transition-colors">3</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/5 text-zinc-300 hover:text-white transition-colors">4</button>
+						<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container hover:bg-surface-container-high border border-white/5 text-zinc-300 hover:text-white transition-colors">▶</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		{% endif %}
+	</main>
+
+	{% include "templates/includes/bb_footer.html" %}
+</div>
+
+{% if frappe.session.user != "Guest" %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+	try {
+		const searchRes = await fetch('/api/method/break_and_build.api.members.search_member?query=' + encodeURIComponent('{{ frappe.session.user }}'));
+		const searchData = await searchRes.json();
+		const members = searchData.message || [];
+		if (!members.length) return;
+		const member = members[0];
+
+		document.getElementById('portal-name').textContent = member.member_name || 'Member';
+
+		const dashRes = await fetch('/api/method/break_and_build.api.members.get_member_dashboard?member=' + member.name);
+		const dashData = await dashRes.json();
+		const dash = dashData.message;
+		if (dash) {
+			document.getElementById('portal-plan').textContent = dash.member.plan || 'No Plan';
+			document.getElementById('stat-visits').textContent = dash.member.checkin_count || 0;
+		}
+
+		const checkinsRes = await fetch('/api/method/break_and_build.api.checkin.get_checkin_history?member=' + member.name + '&limit=20');
+		const checkinsData = await checkinsRes.json();
+		const checkins = checkinsData.message || [];
+
+		const container = document.getElementById('checkin-table');
+		if (!checkins.length) {
+			container.innerHTML = '<p class="text-center text-zinc-500 py-12">No check-ins found.</p>';
+			return;
+		}
+
+		let totalMinutes = 0;
+		const dayCounts = {};
+		checkins.forEach(c => {
+			if (c.duration_minutes) totalMinutes += c.duration_minutes;
+			const d = new Date(c.checkin_time);
+			const day = d.toLocaleDateString('en-US', {weekday:'long'});
+			dayCounts[day] = (dayCounts[day] || 0) + 1;
+		});
+
+		const avgMin = Math.round(totalMinutes / checkins.length);
+		const avgH = Math.floor(avgMin / 60);
+		const avgM = avgMin % 60;
+		if(avgMin > 0) {
+			document.getElementById('stat-avg-duration').textContent = avgH > 0 ? `${avgH}h ${avgM}m` : `${avgM}m`;
+		} else {
+			document.getElementById('stat-avg-duration').textContent = "—";
+		}
+
+		const topDay = Object.entries(dayCounts).sort((a,b) => b[1]-a[1])[0];
+		if (topDay) document.getElementById('stat-active-day').textContent = topDay[0];
+
+		container.innerHTML = `
+			<table class="w-full text-left font-body text-sm text-zinc-300">
+				<thead class="text-xs uppercase bg-surface-container-high text-zinc-400 font-headline tracking-wider">
+					<tr>
+						<th scope="col" class="px-6 py-4 rounded-tl-lg">Date</th>
+						<th scope="col" class="px-6 py-4">Time In</th>
+						<th scope="col" class="px-6 py-4">Time Out</th>
+						<th scope="col" class="px-6 py-4">Duration</th>
+						<th scope="col" class="px-6 py-4 rounded-tr-lg">Method</th>
+					</tr>
+				</thead>
+				<tbody>
+					${checkins.map(c => {
+						const checkin = new Date(c.checkin_time);
+						const checkout = c.checkout_time ? new Date(c.checkout_time) : null;
+						const dateStr = checkin.toLocaleDateString('en-IN', {month:'short', day:'numeric', year:'numeric'});
+						const timeIn = checkin.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+						const timeOut = checkout ? checkout.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) : '—';
+						const dur = c.duration_minutes ? `${Math.floor(c.duration_minutes/60)}h ${c.duration_minutes%60}m` : '—';
+						const method = c.method || 'Manual';
+						
+						let badgeBg, badgeText;
+						if (method === 'Biometric') {
+							badgeBg = 'bg-emerald-500/20'; badgeText = 'text-emerald-400';
+						} else if (method === 'RFID') {
+							badgeBg = 'bg-blue-500/20'; badgeText = 'text-blue-400';
+						} else if (method === 'QR Code') {
+							badgeBg = 'bg-amber-500/20'; badgeText = 'text-amber-400';
+						} else {
+							badgeBg = 'bg-zinc-500/20'; badgeText = 'text-zinc-400';
+						}
+						
+						return `
+							<tr class="border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
+								<td class="px-6 py-4 font-bold text-zinc-100">${dateStr}</td>
+								<td class="px-6 py-4">${timeIn}</td>
+								<td class="px-6 py-4">${timeOut}</td>
+								<td class="px-6 py-4 text-zinc-400">${dur}</td>
+								<td class="px-6 py-4"><span class="px-2.5 py-1 rounded-md text-xs font-bold ${badgeBg} ${badgeText}">${method}</span></td>
+							</tr>
+						`;
+					}).join('')}
+				</tbody>
+			</table>
+		`;
+
+		document.getElementById('pagination-info').textContent = `Showing 1–${checkins.length} of ${checkins.length} records`;
+	} catch(e) { console.log('Checkins error:', e); }
+});
+
+function exportCSV() {
+	alert('CSV export coming soon!');
+}
+</script>
+{% endif %}
+{% endblock %}

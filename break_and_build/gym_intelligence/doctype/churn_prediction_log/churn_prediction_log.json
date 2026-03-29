@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-03-15 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "member",
+  "member_name",
+  "prediction_date",
+  "churn_probability",
+  "column_break_cp",
+  "action_taken",
+  "task",
+  "features_section",
+  "features_snapshot"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "GYM-CRN-.YYYY.-.#####",
+   "default": "GYM-CRN-.YYYY.-.#####",
+   "hidden": 1
+  },
+  {
+   "fieldname": "member",
+   "fieldtype": "Link",
+   "label": "Member",
+   "options": "Gym Member",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "label": "Member Name",
+   "fetch_from": "member.member_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "prediction_date",
+   "fieldtype": "Date",
+   "label": "Prediction Date",
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "churn_probability",
+   "fieldtype": "Percent",
+   "label": "Churn Probability",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_cp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "action_taken",
+   "fieldtype": "Select",
+   "label": "Action Taken",
+   "options": "\nTask Created\nEmail Sent\nIgnored",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Retention Task",
+   "options": "Task",
+   "description": "CRM task created for high-risk member"
+  },
+  {
+   "fieldname": "features_section",
+   "fieldtype": "Section Break",
+   "label": "ML Features Snapshot",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "features_snapshot",
+   "fieldtype": "JSON",
+   "label": "Features Used",
+   "description": "JSON snapshot of feature values used for this prediction"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-03-15 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Intelligence",
+ "name": "Churn Prediction Log",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  { "read": 1, "role": "System Manager", "write": 1 }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0
+}

@@ -1,0 +1,177 @@
+{% extends "templates/web.html" %}
+
+{% block head_include %}
+<link rel="stylesheet" href="/assets/break_and_build/css/gym.css">
+{% include "templates/includes/bb_seo_head.html" %}
+<style>
+	.class-card:hover { transform: translateY(-8px); border-color: var(--bb-primary); }
+	.filter-btn--active { background: var(--bb-primary) !important; color: white !important; border-color: var(--bb-primary) !important; box-shadow: 0 10px 30px -10px rgba(255,107,44,0.4); }
+</style>
+{% endblock %}
+
+{% block page_content %}
+<div class="bg-background text-on-surface font-body selection:bg-primary/30 transition-colors duration-300 min-h-screen">
+	{% include "templates/includes/bb_navbar.html" %}
+
+	<main class="relative overflow-hidden pt-32 pb-40">
+		<!-- Background Glows -->
+		<div class="absolute top-0 right-1/4 w-[600px] h-[600px] bg-tertiary/5 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2 opacity-30 pointer-events-none"></div>
+		
+		<section class="relative z-10 px-6 max-w-7xl mx-auto mb-24">
+			<div class="text-center space-y-8 animate-in fade-in slide-in-from-top-8 duration-1000">
+				<div class="inline-flex items-center gap-3 px-6 py-2 rounded-full border border-tertiary/20 bg-tertiary/5 mb-4">
+					<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+					<span class="text-tertiary font-headline font-black text-[10px] tracking-[0.4em] uppercase">The Arena Schedule</span>
+				</div>
+				<h1 class="text-6xl md:text-9xl font-headline font-black uppercase tracking-tighter leading-[0.85]">
+					Find Your <br/><span class="text-gradient italic">Rhythm.</span>
+				</h1>
+				<p class="text-on-surface-variant text-lg md:text-2xl max-w-2xl mx-auto font-medium leading-relaxed">
+					From explosive HIIT to precision strength. Synchronize your evolution with our elite class programming.
+				</p>
+			</div>
+		</section>
+
+		<section class="max-w-7xl mx-auto px-6 relative z-10">
+			<!-- Filter Tabs -->
+			<div class="flex items-center gap-4 overflow-x-auto pb-10 mb-16 no-scrollbar slide-in-from-left-8 animate-in duration-1000 opacity-0 fill-mode-forwards" id="class-filters" style="animation-delay: 400ms">
+				<button class="px-10 py-5 rounded-xl font-headline font-black text-[10px] uppercase tracking-[0.3em] whitespace-nowrap transition-all duration-300 bg-surface-container-high border border-white/5 text-on-surface-variant hover:text-on-surface hover:border-white/10 filter-btn filter-btn--active" data-filter="all">All Sessions</button>
+				<button class="px-10 py-5 rounded-xl font-headline font-black text-[10px] uppercase tracking-[0.3em] whitespace-nowrap transition-all duration-300 bg-surface-container-high border border-white/5 text-on-surface-variant hover:text-on-surface hover:border-white/10 filter-btn" data-filter="Yoga">Yoga</button>
+				<button class="px-10 py-5 rounded-xl font-headline font-black text-[10px] uppercase tracking-[0.3em] whitespace-nowrap transition-all duration-300 bg-surface-container-high border border-white/5 text-on-surface-variant hover:text-on-surface hover:border-white/10 filter-btn" data-filter="HIIT">HIIT</button>
+				<button class="px-10 py-5 rounded-xl font-headline font-black text-[10px] uppercase tracking-[0.3em] whitespace-nowrap transition-all duration-300 bg-surface-container-high border border-white/5 text-on-surface-variant hover:text-on-surface hover:border-white/10 filter-btn" data-filter="CrossFit">CrossFit</button>
+				<button class="px-10 py-5 rounded-xl font-headline font-black text-[10px] uppercase tracking-[0.3em] whitespace-nowrap transition-all duration-300 bg-surface-container-high border border-white/5 text-on-surface-variant hover:text-on-surface hover:border-white/10 filter-btn" data-filter="Zumba">Zumba</button>
+			</div>
+
+			<!-- Classes List -->
+			<div id="classes-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 items-stretch">
+				<div class="col-span-full py-24 flex flex-col items-center justify-center space-y-6">
+					<div class="w-12 h-12 border-4 border-tertiary/10 border-t-tertiary rounded-full animate-spin"></div>
+					<p class="text-on-surface-variant font-headline font-black text-[10px] uppercase tracking-[0.4em]">Calibrating Timelines...</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Bottom Info Strip -->
+		<section class="mt-40 border-t border-white/5 bg-surface-container-lowest/30 pt-32 pb-20 px-6">
+			<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16">
+				<div class="space-y-6">
+					<span class="material-symbols-outlined text-primary text-4xl">bolt</span>
+					<h4 class="font-headline font-black text-xl uppercase tracking-tight">Instant Reserves</h4>
+					<p class="text-on-surface-variant leading-relaxed font-medium">Book your spot in under 3 seconds. Real-time capacity tracking ensures you never walk into a full room.</p>
+				</div>
+				<div class="space-y-6">
+					<span class="material-symbols-outlined text-secondary text-4xl">military_tech</span>
+					<h4 class="font-headline font-black text-xl uppercase tracking-tight">Expert Curation</h4>
+					<p class="text-on-surface-variant leading-relaxed font-medium">Every session is engineered by our Lead Physiologists to maximize metabolic response and recovery.</p>
+				</div>
+				<div class="space-y-6">
+					<span class="material-symbols-outlined text-tertiary text-4xl">watch_later</span>
+					<h4 class="font-headline font-black text-xl uppercase tracking-tight">Elastic Slots</h4>
+					<p class="text-on-surface-variant leading-relaxed font-medium">From 5 AM pre-work grinds to 10 PM recovery flows. We operate on your schedule.</p>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	{% include "templates/includes/bb_footer.html" %}
+</div>
+
+<script>
+let allClasses = [];
+
+document.addEventListener('DOMContentLoaded', async () => {
+	const container = document.getElementById('classes-list');
+	try {
+		const res = await fetch('/api/method/break_and_build.api.classes.get_public_classes');
+		const data = await res.json();
+		allClasses = data.message || [];
+		renderClasses(allClasses);
+	} catch(e) {
+		container.innerHTML = `<p class="col-span-full text-center text-error border border-error/20 p-10 rounded-3xl bg-error/5 uppercase font-black tracking-widest">ERR: Timeline Drift — Schedule unavailable</p>`;
+	}
+
+	// Filtering Logic
+	document.getElementById('class-filters').addEventListener('click', (e) => {
+		const btn = e.target.closest('.filter-btn');
+		if (!btn) return;
+
+		document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('filter-btn--active'));
+		btn.classList.add('filter-btn--active');
+
+		const filter = btn.dataset.filter.toLowerCase();
+		if (filter === 'all') {
+			renderClasses(allClasses);
+		} else {
+			renderClasses(allClasses.filter(c => (c.class_type || '').toLowerCase().includes(filter)));
+		}
+	});
+});
+
+function renderClasses(classes) {
+	const container = document.getElementById('classes-list');
+	if (!classes.length) {
+		container.innerHTML = `
+			<div class="col-span-full py-40 text-center space-y-6">
+				<span class="material-symbols-outlined text-on-surface/5 text-9xl">history</span>
+				<p class="text-on-surface-variant font-headline font-black text-[10px] uppercase tracking-[0.4em]">No sessions detected in this frequency.</p>
+			</div>`;
+		return;
+	}
+
+	container.innerHTML = classes.map((c, index) => {
+		const start = new Date(c.start_time);
+		const day = start.toLocaleDateString('en-IN', {weekday:'short', month:'short', day:'numeric'});
+		const time = start.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+		const spots = (c.capacity || 0) - (c.booked_count || 0);
+		const delay = index * 80;
+		
+		return `
+			<div class="bg-surface-container-low border border-white/5 rounded-[3.5rem] p-12 flex flex-col transition-all duration-700 hover:-translate-y-3 group class-card animate-in fade-in slide-in-from-bottom-8 fill-mode-both shadow-sm hover:shadow-2xl" style="animation-delay: ${delay}ms">
+				<div class="flex justify-between items-start mb-8">
+					<div class="space-y-2">
+						<span class="text-tertiary font-headline font-black text-[10px] uppercase tracking-[0.4em] block">${c.class_type || 'Arena Session'}</span>
+						<h3 class="text-3xl font-headline font-black uppercase tracking-tight group-hover:text-tertiary transition-colors">${c.class_name}</h3>
+					</div>
+					${c.current_price ? `
+						<div class="px-4 py-2 bg-white/5 rounded-xl border border-white/5 text-on-surface font-headline font-black text-sm">
+							₹${Number(c.current_price).toLocaleString('en-IN')}
+						</div>
+					` : ''}
+				</div>
+
+				<div class="flex items-center gap-4 mb-10 py-6 border-y border-white/5">
+					<div class="w-12 h-12 rounded-2xl bg-surface-container-high border border-white/5 flex items-center justify-center">
+						<span class="material-symbols-outlined text-on-surface/40">military_tech</span>
+					</div>
+					<div class="flex flex-col">
+						<span class="text-[10px] uppercase font-black text-on-surface/30 tracking-widest leading-none mb-1">Architect</span>
+						<span class="text-sm uppercase font-black text-on-surface-variant">${c.trainer_name || 'Master Coach'}</span>
+					</div>
+				</div>
+
+				<div class="grid grid-cols-2 gap-6 mb-12">
+					<div class="flex items-center gap-3">
+						<span class="material-symbols-outlined text-tertiary/60 text-xl">calendar_today</span>
+						<span class="text-xs uppercase font-black text-on-surface-variant tracking-widest">${day}</span>
+					</div>
+					<div class="flex items-center gap-3">
+						<span class="material-symbols-outlined text-tertiary/60 text-xl">watch_later</span>
+						<span class="text-xs uppercase font-black text-on-surface-variant tracking-widest">${time}</span>
+					</div>
+				</div>
+
+				<div class="mt-auto flex items-center justify-between">
+					<div class="flex items-center gap-3">
+						<div class="w-2 h-2 rounded-full ${spots <= 3 ? 'bg-error animate-pulse shadow-[0_0_10px_rgba(255,107,107,0.5)]' : 'bg-accent shadow-[0_0_10px_rgba(46,213,115,0.5)]'}"></div>
+						<span class="text-[10px] uppercase font-black tracking-[0.2em] ${spots <= 3 ? 'text-error' : 'text-on-surface/40'}">${spots <= 0 ? 'Capacity Reached' : `${spots} Slots Active`}</span>
+					</div>
+					<a href="/login" class="px-8 py-4 rounded-xl border border-white/10 hover:border-tertiary hover:bg-tertiary/5 transition-all font-headline font-black text-[10px] uppercase tracking-widest ${spots <= 0 ? 'pointer-events-none opacity-20' : ''}">
+						Secure Spot
+					</a>
+				</div>
+			</div>
+		`;
+	}).join('');
+}
+</script>
+{% endblock %}

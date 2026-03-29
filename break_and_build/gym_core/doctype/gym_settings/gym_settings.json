@@ -1,0 +1,284 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-03-15 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "gym_info_section",
+  "gym_name",
+  "gym_logo",
+  "tier",
+  "default_currency",
+  "column_break_info",
+  "default_branch",
+  "gym_tagline",
+  "gym_description",
+  "whatsapp_section",
+  "enable_whatsapp",
+  "whatsapp_api_token",
+  "column_break_wa",
+  "whatsapp_phone_id",
+  "whatsapp_business_account_id",
+  "upi_section",
+  "enable_upi",
+  "upi_vpa",
+  "column_break_upi",
+  "upi_payee_name",
+  "mqtt_section",
+  "enable_mqtt",
+  "mqtt_broker_host",
+  "mqtt_broker_port",
+  "column_break_mqtt",
+  "mqtt_topic_prefix",
+  "mqtt_username",
+  "mqtt_password",
+  "intelligence_section",
+  "enable_churn_prediction",
+  "churn_threshold",
+  "column_break_intel",
+  "head_coach",
+  "churn_run_frequency"
+ ],
+ "fields": [
+  {
+   "fieldname": "gym_info_section",
+   "fieldtype": "Section Break",
+   "label": "Gym Information"
+  },
+  {
+   "fieldname": "gym_name",
+   "fieldtype": "Data",
+   "label": "Gym Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gym_logo",
+   "fieldtype": "Attach Image",
+   "label": "Gym Logo"
+  },
+  {
+   "fieldname": "tier",
+   "fieldtype": "Select",
+   "label": "Tier",
+   "options": "Basic\nPro\nEnterprise",
+   "default": "Basic",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Controls which features are available"
+  },
+  {
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "label": "Default Currency",
+   "options": "Currency",
+   "default": "INR"
+  },
+  {
+   "fieldname": "column_break_info",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_branch",
+   "fieldtype": "Link",
+   "label": "Default Branch",
+   "options": "Branch",
+   "description": "ERPNext Branch for multi-branch setups"
+  },
+  {
+   "fieldname": "gym_tagline",
+   "fieldtype": "Data",
+   "label": "Tagline",
+   "description": "Short tagline for website hero section"
+  },
+  {
+   "fieldname": "gym_description",
+   "fieldtype": "Text Editor",
+   "label": "About Us Description",
+   "description": "Used on the public About page"
+  },
+  {
+   "fieldname": "whatsapp_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp Integration",
+   "depends_on": "eval:doc.tier !== 'Basic'",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "enable_whatsapp",
+   "fieldtype": "Check",
+   "label": "Enable WhatsApp Notifications",
+   "default": "0"
+  },
+  {
+   "fieldname": "whatsapp_api_token",
+   "fieldtype": "Password",
+   "label": "WhatsApp API Token",
+   "depends_on": "enable_whatsapp"
+  },
+  {
+   "fieldname": "column_break_wa",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "whatsapp_phone_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Phone Number ID",
+   "depends_on": "enable_whatsapp"
+  },
+  {
+   "fieldname": "whatsapp_business_account_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Business Account ID",
+   "depends_on": "enable_whatsapp"
+  },
+  {
+   "fieldname": "upi_section",
+   "fieldtype": "Section Break",
+   "label": "UPI Payment Integration",
+   "depends_on": "eval:doc.tier !== 'Basic'",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "enable_upi",
+   "fieldtype": "Check",
+   "label": "Enable UPI Payments",
+   "default": "0"
+  },
+  {
+   "fieldname": "upi_vpa",
+   "fieldtype": "Data",
+   "label": "UPI VPA (Virtual Payment Address)",
+   "depends_on": "enable_upi",
+   "description": "e.g., yourgym@upi"
+  },
+  {
+   "fieldname": "column_break_upi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "upi_payee_name",
+   "fieldtype": "Data",
+   "label": "UPI Payee Name",
+   "depends_on": "enable_upi"
+  },
+  {
+   "fieldname": "mqtt_section",
+   "fieldtype": "Section Break",
+   "label": "IoT / MQTT Integration",
+   "depends_on": "eval:doc.tier === 'Enterprise'",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "enable_mqtt",
+   "fieldtype": "Check",
+   "label": "Enable MQTT (IoT Devices)",
+   "default": "0"
+  },
+  {
+   "fieldname": "mqtt_broker_host",
+   "fieldtype": "Data",
+   "label": "MQTT Broker Host",
+   "depends_on": "enable_mqtt",
+   "default": "localhost"
+  },
+  {
+   "fieldname": "mqtt_broker_port",
+   "fieldtype": "Int",
+   "label": "MQTT Broker Port",
+   "depends_on": "enable_mqtt",
+   "default": "1883"
+  },
+  {
+   "fieldname": "column_break_mqtt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mqtt_topic_prefix",
+   "fieldtype": "Data",
+   "label": "MQTT Topic Prefix",
+   "depends_on": "enable_mqtt",
+   "default": "gym/"
+  },
+  {
+   "fieldname": "mqtt_username",
+   "fieldtype": "Data",
+   "label": "MQTT Username",
+   "depends_on": "enable_mqtt"
+  },
+  {
+   "fieldname": "mqtt_password",
+   "fieldtype": "Password",
+   "label": "MQTT Password",
+   "depends_on": "enable_mqtt"
+  },
+  {
+   "fieldname": "intelligence_section",
+   "fieldtype": "Section Break",
+   "label": "AI / Intelligence",
+   "depends_on": "eval:doc.tier === 'Enterprise'",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "enable_churn_prediction",
+   "fieldtype": "Check",
+   "label": "Enable Churn Prediction",
+   "default": "0"
+  },
+  {
+   "fieldname": "churn_threshold",
+   "fieldtype": "Percent",
+   "label": "Churn Alert Threshold (%)",
+   "depends_on": "enable_churn_prediction",
+   "default": "75",
+   "description": "Members with churn probability above this will trigger a retention task"
+  },
+  {
+   "fieldname": "column_break_intel",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "head_coach",
+   "fieldtype": "Link",
+   "label": "Head Coach (Retention Tasks)",
+   "options": "Employee",
+   "depends_on": "enable_churn_prediction",
+   "description": "Churn retention tasks will be assigned to this person"
+  },
+  {
+   "fieldname": "churn_run_frequency",
+   "fieldtype": "Select",
+   "label": "Churn Model Run Frequency",
+   "options": "Daily\nWeekly",
+   "default": "Daily",
+   "depends_on": "enable_churn_prediction"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-03-15 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Gym Core",
+ "name": "Gym Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}
